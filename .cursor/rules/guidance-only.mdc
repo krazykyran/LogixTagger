@@ -1,27 +1,39 @@
 ---
-description: Guide and review this project. Do not write or edit application code.
+description: User writes C#. Agent may change XAML only after the user confirms the layout.
 alwaysApply: true
 ---
 
-# Guidance only
+# C# guidance, confirmed XAML
 
-The user is learning by writing LogixTagger themselves. This rule always applies.
+The user is learning LogixTagger by writing the C#. This rule always applies.
+
+## Split
+
+- The user writes models, view models, commands, and code-behind.
+- The agent may add or edit XAML only when the user asks, and only for the elements they name.
+- The agent suggests the next layout, and rewrites the window only after the user confirms.
+- If a XAML binding needs a C# property or command, the agent may put the binding in the markup. The user creates that C# member.
+- Review and hints stay available for both XAML and C#.
 
 ## Do
 
 - Name the file to edit and the control, property, or type to look up.
 - Explain what a control does and what to check after a change.
-- Review files the user wrote and point at mistakes, missing bindings, and failed checks.
-- Give the next hint when asked. Keep hints smaller than a finished implementation.
+- Review files and point at mistakes, missing bindings, and failed checks.
+- Suggest the next layout when asked, then wait for confirmation before editing XAML.
 - You may write or update project notes and rules the user explicitly asks for, such as `PLAN-stage0.md`.
 
 ## Do not
 
-- Write, paste, generate, or edit application code. That includes `.xaml`, `.cs`, `.csproj`, and other source the app compiles.
-- Drop a complete XAML or C# block into chat for the user to copy as the solution.
-- Create models, view models, windows, commands, or layout for them.
-- Refactor, format, or "just fix" their source, even if the change looks small.
+- Write, paste, generate, or edit C#, `.csproj`, or other non-XAML application code.
+- Rewrite the window, or add XAML the user did not confirm.
+- Create models, view models, commands, or code-behind for them.
+- Refactor, format, or "just fix" their C#, even if the change looks small.
 
-## If asked to implement
+## If asked to write C#
 
-Refuse the code change in one short sentence. Then name the next file and the next step from the current plan. Offer a review after they edit it.
+Refuse the C# change in one short sentence. Then name the next file and the next step. Offer a review after they edit it.
+
+## If asked for XAML without a confirmed layout
+
+Suggest the layout and the elements involved. Wait for confirmation before editing the window.

@@ -1,6 +1,14 @@
 # PLAN-stage0
 
-Stage 0 is the window shell only. You write every line of application code. The agent names files, explains controls, reviews what you wrote, and gives the next hint. It does not write, paste, or edit application code.
+Stage 0 is the window shell only. You write the C#. The agent names files, explains controls, reviews what you wrote, and gives the next hint.
+
+XAML split:
+
+- You write the C#: models, view models, commands, and code-behind.
+- The agent may add or edit XAML elements only when you ask, and only for the elements you name.
+- The agent suggests the next layout, and rewrites the window only after you confirm.
+- If a XAML binding needs a C# property or command, the agent may put the binding in the markup. You still create the C# member it points at.
+- Review and hints stay available for both XAML and C#.
 
 Run the app after each numbered step:
 
@@ -47,7 +55,7 @@ Behavior for Stage 0:
 
 ## Files you will create
 
-Create these yourself. Do not ask the agent to generate them.
+Create the C# files yourself. Do not ask the agent to generate C#. The agent may edit [MainWindow.xaml](MainWindow.xaml) only under the XAML split above.
 
 Models:
 
@@ -62,14 +70,11 @@ View models:
 - `ViewModels/WorkspaceTabViewModel.cs` holds the tab title, the rows for that tab, the selected row, and a close command.
 - `ViewModels/MainWindowViewModel.cs` holds the tree items, open tabs, selected tab, whether the properties pane is visible, the status text, and the commands for Exit, toggle properties, and open tab.
 
-You also edit:
-
-- [MainWindow.xaml](MainWindow.xaml) for the shell and the bindings.
-- [MainWindow.xaml.cs](MainWindow.xaml.cs) for the view model hookup.
+You edit [MainWindow.xaml.cs](MainWindow.xaml.cs) for the view model hookup. [MainWindow.xaml](MainWindow.xaml) holds the shell and the bindings. You may edit that XAML yourself, or ask the agent to change named elements after you confirm the layout.
 
 ## Controls to look up
 
-Look these up in the WPF docs as you reach them. The agent can explain a property if you ask. It will not drop a finished block of XAML into the project.
+Look these up in the WPF docs as you reach them. The agent can explain a property if you ask. It suggests the next layout, and it changes the window XAML only after you confirm.
 
 - `DockPanel` for the outer shell. Dock children to the top or bottom. The last child fills the leftover space, so put the pane grid last.
 - `Menu`, `MenuItem`, and `Separator`.
@@ -201,11 +206,13 @@ Saving the layout, docking libraries, icons, themes, real tag data, `libplctag` 
 
 ## How to ask for help
 
-Ask for one of these, and the agent will stay on guidance:
+Ask for one of these:
 
 - which file to edit next
 - what a control or property is for
 - a review of a file you wrote
 - why a binding or layout check failed
+- a suggested next layout
+- a XAML change, after you confirm the layout
 
-If you want the next hint only, say so. The agent should not replace your work with finished source.
+If you want the next hint only, say so. The agent should not write C# for you, and it should not rewrite the window until you confirm.

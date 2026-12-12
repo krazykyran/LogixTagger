@@ -5,8 +5,122 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:LogixTagger"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="LogixTagger" Height="700" Width="1100" MinWidth="800" MinHeight="500"
+        WindowStartupLocation="CenterScreen" >
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Open" />
+                <MenuItem Header="_Save" />
+                <MenuItem Header="_Save As" />
+                <MenuItem Header="_Exit" />
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Undo" />
+                <MenuItem Header="_Redo" />
+                <MenuItem Header="_Cut" />
+                <MenuItem Header="_Copy" />
+                <MenuItem Header="_Paste" />
+            </MenuItem>
+            <MenuItem Header="_View">
+                <MenuItem Header="_Toolbars" />
+                <MenuItem Header="_Status Bar" />
+                <MenuItem Header="_Properties" />
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About LogixTagger" />
+            </MenuItem>
+        </Menu>
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar>
+                <ToolBar.Items>
+                    <Button Content="Open" />
+                    <Button Content="Save" />
+                    <Button Content="Save As" />
+                </ToolBar.Items>
+            </ToolBar>
+        </ToolBarTray>
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBarItem>
+                <TextBlock Text="Ready" />
+            </StatusBarItem>
+        </StatusBar>
+        <Grid >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220" MinWidth="100" MaxWidth="450" />
+                <ColumnDefinition Width="6" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="6" />
+                <ColumnDefinition Width="240" MinWidth="100" MaxWidth="450" />
+            </Grid.ColumnDefinitions>
 
-    </Grid>
+            <TreeView Grid.Column="0">                
+                <TreeViewItem Header="Project Root" IsExpanded="True">
+                    <TreeViewItem Header="Controllers" IsExpanded="True">
+                        <TreeViewItem Header="PLC 1" />
+                        <TreeViewItem Header="PLC 2" />
+                        <TreeViewItem Header="PLC 3" />
+                    </TreeViewItem>
+                    <TreeViewItem Header="Programs" IsExpanded="True">
+                        <TreeViewItem Header="Program 1" />
+                        <TreeViewItem Header="Program 2" />
+                        <TreeViewItem Header="Program 3" />
+                    </TreeViewItem>
+                    <TreeViewItem Header="Tags" IsExpanded="True">
+                        <TreeViewItem Header="Tag 1" />
+                        <TreeViewItem Header="Tag 2" />
+                        <TreeViewItem Header="Tag 3" />
+                    </TreeViewItem>
+                </TreeViewItem>
+            </TreeView>
+
+            <GridSplitter Grid.Column="1"
+                HorizontalAlignment="stretch"                
+                VerticalAlignment="Stretch"
+                ResizeDirection="Columns"
+            />
+
+            <TabControl Grid.Column="2">
+                <TabItem Header="PLC 1">
+                    <DataGrid AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="TagName" Binding="{Binding Path=TagName}" />
+                            <DataGridTextColumn Header="TagType" Binding="{Binding Path=TagType}" />
+                            <DataGridTextColumn Header="Value" Binding="{Binding Path=Value}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+                <TabItem Header="PLC 2">
+                    <DataGrid AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="TagName" Binding="{Binding Path=TagName}" />
+                            <DataGridTextColumn Header="TagType" Binding="{Binding Path=TagType}" />
+                            <DataGridTextColumn Header="Value" Binding="{Binding Path=Value}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+                <TabItem Header="PLC 3">
+                    <DataGrid AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="TagName" Binding="{Binding Path=TagName}" />
+                            <DataGridTextColumn Header="TagType" Binding="{Binding Path=TagType}" />
+                            <DataGridTextColumn Header="Value" Binding="{Binding Path=Value}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+            </TabControl>
+
+            <GridSplitter Grid.Column="3"
+                HorizontalAlignment="stretch"                
+                VerticalAlignment="Stretch"
+                ResizeDirection="Columns"
+            />
+
+            <DockPanel Grid.Column="4">
+                <TextBlock Text="Property Editor" DockPanel.Dock="Top"/>
+                <ListBox />
+            </DockPanel>
+
+        </Grid>
+    </DockPanel>
 </Window>
