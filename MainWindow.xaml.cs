@@ -19,5 +19,23 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        DataContext = new MainWindowViewModel();
+    }
+
+    private void TreeView_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+    {
+        if (DataContext is MainWindowViewModel viewModel)
+        {
+            viewModel.SelectedNode = e.NewValue as TreeNode;
+        }
+    }
+
+    private void TreeView_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+    {
+        if (DataContext is MainWindowViewModel viewModel &&
+            viewModel.OpenTabCommand.CanExecute(null))
+        {
+            viewModel.OpenTabCommand.Execute(null);
+        }
     }
 }

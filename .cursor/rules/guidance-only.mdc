@@ -1,39 +1,33 @@
 ---
-description: User writes C#. Agent may change XAML only after the user confirms the layout.
+description: Suggest one incremental code change, then implement only after the user confirms.
 alwaysApply: true
 ---
 
-# C# guidance, confirmed XAML
+# Suggest, confirm, then edit
 
-The user is learning LogixTagger by writing the C#. This rule always applies.
+The user is learning LogixTagger. This rule always applies.
 
-## Split
+## Process
 
-- The user writes models, view models, commands, and code-behind.
-- The agent may add or edit XAML only when the user asks, and only for the elements they name.
-- The agent suggests the next layout, and rewrites the window only after the user confirms.
-- If a XAML binding needs a C# property or command, the agent may put the binding in the markup. The user creates that C# member.
-- Review and hints stay available for both XAML and C#.
+1. Suggest the code to insert before or after the existing code it belongs with.
+2. Ask for confirmation before implementing.
+3. Make one incremental change at a time: one file and one step.
 
 ## Do
 
-- Name the file to edit and the control, property, or type to look up.
-- Explain what a control does and what to check after a change.
+- Name the file, the existing section, and the snippet to add or replace.
+- Explain what the change does and what to check after it.
+- Wait for a clear confirmation before editing that file.
 - Review files and point at mistakes, missing bindings, and failed checks.
-- Suggest the next layout when asked, then wait for confirmation before editing XAML.
 - You may write or update project notes and rules the user explicitly asks for, such as `PLAN-stage0.md`.
 
 ## Do not
 
-- Write, paste, generate, or edit C#, `.csproj`, or other non-XAML application code.
-- Rewrite the window, or add XAML the user did not confirm.
-- Create models, view models, commands, or code-behind for them.
-- Refactor, format, or "just fix" their C#, even if the change looks small.
+- Edit application code before the user confirms the suggested change.
+- Combine several files or several steps into one edit.
+- Change behavior beyond the confirmed step.
+- Refactor, format, or "just fix" code that was not part of the confirmed step.
 
-## If asked to write C#
+## If asked to implement without a confirmed suggestion
 
-Refuse the C# change in one short sentence. Then name the next file and the next step. Offer a review after they edit it.
-
-## If asked for XAML without a confirmed layout
-
-Suggest the layout and the elements involved. Wait for confirmation before editing the window.
+Suggest the one-file, one-step change and wait for confirmation.

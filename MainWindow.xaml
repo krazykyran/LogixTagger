@@ -42,7 +42,7 @@
         </ToolBarTray>
         <StatusBar DockPanel.Dock="Bottom">
             <StatusBarItem>
-                <TextBlock Text="Ready" />
+                <TextBlock Text="{Binding StatusText}" />
             </StatusBarItem>
         </StatusBar>
         <Grid >
@@ -54,24 +54,17 @@
                 <ColumnDefinition Width="240" MinWidth="100" MaxWidth="450" />
             </Grid.ColumnDefinitions>
 
-            <TreeView Grid.Column="0">                
-                <TreeViewItem Header="Project Root" IsExpanded="True">
-                    <TreeViewItem Header="Controllers" IsExpanded="True">
-                        <TreeViewItem Header="PLC 1" />
-                        <TreeViewItem Header="PLC 2" />
-                        <TreeViewItem Header="PLC 3" />
-                    </TreeViewItem>
-                    <TreeViewItem Header="Programs" IsExpanded="True">
-                        <TreeViewItem Header="Program 1" />
-                        <TreeViewItem Header="Program 2" />
-                        <TreeViewItem Header="Program 3" />
-                    </TreeViewItem>
-                    <TreeViewItem Header="Tags" IsExpanded="True">
-                        <TreeViewItem Header="Tag 1" />
-                        <TreeViewItem Header="Tag 2" />
-                        <TreeViewItem Header="Tag 3" />
-                    </TreeViewItem>
-                </TreeViewItem>
+            <TreeView Grid.Column="0" ItemsSource="{Binding TreeItems}" SelectedItemChanged="TreeView_SelectedItemChanged" MouseDoubleClick="TreeView_MouseDoubleClick">
+                <TreeView.ItemTemplate>
+                    <HierarchicalDataTemplate ItemsSource="{Binding Children}">
+                        <TextBlock Text="{Binding Name}" />
+                    </HierarchicalDataTemplate>
+                </TreeView.ItemTemplate>
+                <TreeView.ItemContainerStyle>
+                    <Style TargetType="TreeViewItem">
+                        <Setter Property="IsExpanded" Value="True" />
+                    </Style>
+                </TreeView.ItemContainerStyle>
             </TreeView>
 
             <GridSplitter Grid.Column="1"
@@ -80,34 +73,25 @@
                 ResizeDirection="Columns"
             />
 
-            <TabControl Grid.Column="2">
-                <TabItem Header="PLC 1">
-                    <DataGrid AutoGenerateColumns="False">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="TagName" Binding="{Binding Path=TagName}" />
-                            <DataGridTextColumn Header="TagType" Binding="{Binding Path=TagType}" />
-                            <DataGridTextColumn Header="Value" Binding="{Binding Path=Value}" />
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </TabItem>
-                <TabItem Header="PLC 2">
-                    <DataGrid AutoGenerateColumns="False">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="TagName" Binding="{Binding Path=TagName}" />
-                            <DataGridTextColumn Header="TagType" Binding="{Binding Path=TagType}" />
-                            <DataGridTextColumn Header="Value" Binding="{Binding Path=Value}" />
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </TabItem>
-                <TabItem Header="PLC 3">
-                    <DataGrid AutoGenerateColumns="False">
-                        <DataGrid.Columns>
-                            <DataGridTextColumn Header="TagName" Binding="{Binding Path=TagName}" />
-                            <DataGridTextColumn Header="TagType" Binding="{Binding Path=TagType}" />
-                            <DataGridTextColumn Header="Value" Binding="{Binding Path=Value}" />
-                        </DataGrid.Columns>
-                    </DataGrid>
-                </TabItem>
+            <TabControl Grid.Column="2"
+                        ItemsSource="{Binding Tabs}"
+                        SelectedItem="{Binding SelectedTab}">
+                <TabControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Title}" />
+                    </DataTemplate>
+                </TabControl.ItemTemplate>
+                <TabControl.ContentTemplate>
+                    <DataTemplate>
+                        <DataGrid AutoGenerateColumns="False" ItemsSource="{Binding Rows}" SelectedItem="{Binding SelectedRow}" >
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="TagName" Binding="{Binding TagName}" />
+                                <DataGridTextColumn Header="TagType" Binding="{Binding TagType}" />
+                                <DataGridTextColumn Header="Value" Binding="{Binding Value}" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DataTemplate>
+                </TabControl.ContentTemplate>
             </TabControl>
 
             <GridSplitter Grid.Column="3"
