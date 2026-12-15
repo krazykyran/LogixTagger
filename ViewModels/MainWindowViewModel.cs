@@ -70,9 +70,11 @@ public class MainWindowViewModel : ViewModelBase
     public ICommand OpenTabCommand { get; }
     public ICommand CloseTabCommand { get; }
 
+    public event EventHandler? RequestClose;
+
     public MainWindowViewModel()
     {
-        ExitCommand = new RelayCommand(() => { });
+        ExitCommand = new RelayCommand(() => RequestClose?.Invoke(this, EventArgs.Empty));
         TogglePropertiesCommand = new RelayCommand(() => IsPropertiesPanelVisible = !IsPropertiesPanelVisible);
         OpenTabCommand = new RelayCommand(OpenSelectedNode);
         CloseTabCommand = new RelayCommand(CloseSelectedTab, () => SelectedTab != null);

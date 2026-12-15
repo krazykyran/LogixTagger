@@ -13,7 +13,7 @@
                 <MenuItem Header="_Open" />
                 <MenuItem Header="_Save" />
                 <MenuItem Header="_Save As" />
-                <MenuItem Header="_Exit" />
+                <MenuItem Header="_Exit" Command="{Binding ExitCommand}" />
             </MenuItem>
             <MenuItem Header="_Edit">
                 <MenuItem Header="_Undo" />
@@ -102,7 +102,16 @@
 
             <DockPanel Grid.Column="4">
                 <TextBlock Text="Property Editor" DockPanel.Dock="Top"/>
-                <ListBox />
+                <ListBox ItemsSource="{Binding SelectedTab.SelectedRow.Properties}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Name}" FontWeight="Bold" Width="80" />
+                                <TextBlock Text="{Binding Value}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
             </DockPanel>
 
         </Grid>
