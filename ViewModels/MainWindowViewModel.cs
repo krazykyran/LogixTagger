@@ -115,7 +115,8 @@ public class MainWindowViewModel : ViewModelBase
             return;
         }
 
-        var tab = new WorkspaceTabViewModel(SelectedNode.Key, SelectedNode.Name);
+        WorkspaceTabViewModel tab = null!;
+        tab = new WorkspaceTabViewModel(SelectedNode.Key, SelectedNode.Name, () => CloseTab(tab));
         AddPlaceholderRows(tab, SelectedNode.Name);
         Tabs.Add(tab);
         SelectedTab = tab;
@@ -123,15 +124,25 @@ public class MainWindowViewModel : ViewModelBase
 
     private void CloseSelectedTab()
     {
-        if (SelectedTab == null)
+        if (SelectedTab != null)
+        {
+            CloseTab(SelectedTab);
+        }
+    }
+
+    private void CloseTab(WorkspaceTabViewModel closing)
+    {
+        var index = Tabs.IndexOf(closing);
+        if (index < 0)
         {
             return;
         }
 
-        var closing = SelectedTab;
-        var index = Tabs.IndexOf(closing);
         Tabs.Remove(closing);
-        SelectedTab = Tabs.Count == 0 ? null : Tabs[Math.Min(index, Tabs.Count - 1)];
+        if (SelectedTab == closing)
+        {
+            SelectedTab = Tabs.Count == 0 ? null : Tabs[Math.Min(index, Tabs.Count - 1)];
+        }
     }
 
     private static void AddPlaceholderRows(WorkspaceTabViewModel tab, string ownerName)

@@ -1,13 +1,7 @@
-﻿using System.Text;
+﻿using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace LogixTagger;
 
@@ -21,7 +15,34 @@ public partial class MainWindow : Window
         InitializeComponent();
         var viewModel = new MainWindowViewModel();
         viewModel.RequestClose += (_, _) => Close();
+        viewModel.PropertyChanged += ViewModel_PropertyChanged;
         DataContext = viewModel;
+        UpdatePropertiesPane(viewModel.IsPropertiesPanelVisible);
+    }
+
+    private void ViewModel_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(MainWindowViewModel.IsPropertiesPanelVisible) &&
+            sender is MainWindowViewModel viewModel)
+        {
+            UpdatePropertiesPane(viewModel.IsPropertiesPanelVisible);
+        }
+    }
+
+    private void UpdatePropertiesPane(bool isVisible)
+    {
+        if (isVisible)
+        {
+            PropertiesSplitterColumn.Width = new GridLength(6);
+            PropertiesColumn.Width = new GridLength(240);
+            PropertiesColumn.MinWidth = 100;
+        }
+        else
+        {
+            PropertiesSplitterColumn.Width = new GridLength(0);
+            PropertiesColumn.MinWidth = 0;
+            PropertiesColumn.Width = new GridLength(0);
+        }
     }
 
     private void TreeView_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)

@@ -25,7 +25,7 @@
             <MenuItem Header="_View">
                 <MenuItem Header="_Toolbars" />
                 <MenuItem Header="_Status Bar" />
-                <MenuItem Header="_Properties" />
+                <MenuItem Header="_Properties" Command="{Binding TogglePropertiesCommand}" />
             </MenuItem>
             <MenuItem Header="_Help">
                 <MenuItem Header="_About LogixTagger" />
@@ -50,8 +50,8 @@
                 <ColumnDefinition Width="220" MinWidth="100" MaxWidth="450" />
                 <ColumnDefinition Width="6" />
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="6" />
-                <ColumnDefinition Width="240" MinWidth="100" MaxWidth="450" />
+                <ColumnDefinition x:Name="PropertiesSplitterColumn" Width="6" />
+                <ColumnDefinition x:Name="PropertiesColumn" Width="240" MinWidth="100" MaxWidth="450" />
             </Grid.ColumnDefinitions>
 
             <TreeView Grid.Column="0" ItemsSource="{Binding TreeItems}" SelectedItemChanged="TreeView_SelectedItemChanged" MouseDoubleClick="TreeView_MouseDoubleClick">
@@ -78,7 +78,15 @@
                         SelectedItem="{Binding SelectedTab}">
                 <TabControl.ItemTemplate>
                     <DataTemplate>
-                        <TextBlock Text="{Binding Title}" />
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Title}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                            <Button Content="X"
+                                    Width="18"
+                                    Height="18"
+                                    Padding="0"
+                                    Command="{Binding CloseCommand}"
+                                    ToolTip="Close" />
+                        </StackPanel>
                     </DataTemplate>
                 </TabControl.ItemTemplate>
                 <TabControl.ContentTemplate>

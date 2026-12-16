@@ -23,10 +23,10 @@ public class WorkspaceTabViewModel : ViewModelBase
 
     public ICommand CloseCommand { get; }
 
-    public WorkspaceTabViewModel(string key, string title)
+    public WorkspaceTabViewModel(string key, string title, Action close)
     {
         Key = key;
         Title = title;
-        CloseCommand = new RelayCommand(() => { });
+        CloseCommand = new RelayCommand(close);
     }
 }
